@@ -84,8 +84,8 @@
       </div>
 
       <nav>
-        <a href="../institucional/institucional.html" class="link_footer">Início</a>
-        <a onclick="contato_popup.showModal()" class="link_footer">Contato</a>
+        <a href="./index.html" class="link_footer">Início</a>
+      
       </nav>
     </div>
 
@@ -101,7 +101,7 @@
   <script>
 
     let SenhaValida = false;
-
+  
     function Validar() {
       let textos = ['Mínimo de 8 caracteres', 'Uma letra minúscula', 'Uma letra maiúscula', 'Um número', 'Um caractere especial (! @ # $ % & * _ - . , /)'];
       let senha = ipt_CadastroSenha.value;
@@ -115,31 +115,35 @@
 
 
       let cumpridas = [false, false, false, false, false];
-
+    
 
       if (senha.length >= 8) {
         cumpridas[0] = true;
       }
-
+      
 
       for (let i = 0; i < senha.length; i++) {
         if (letrasMin.includes(senha[i])) {
           cumpridas[1] = true;
+          
         }
         if (letrasMai.includes(senha[i])) {
           cumpridas[2] = true;
+         
         }
         if (numeros.includes(senha[i])) {
           cumpridas[3] = true;
+         
         }
         if (caracterEspecial.includes(senha[i])) {
           cumpridas[4] = true;
+          
         }
       }
 
 
       for (let i = 0; i < regras.length; i++) {
-        if (cumpridas[i] == true) {
+        if (cumpridas[i] == true  ) {
           regras[i].innerHTML = "✓ " + textos[i];
           regras[i].style.color = "green";
         } else {
@@ -148,6 +152,7 @@
         }
       }
 
+      
 
       SenhaValida = true;
       for (let i = 0; i < cumpridas.length; i++) {
